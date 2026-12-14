@@ -863,9 +863,11 @@ void adcigs_smiled(int nx,
                    float *adcigs)
 {
     int ix,iz,ia,id,ido;
+    int ntrace;
     float *temp;
 
-    temp = (float*)malloc(nz*nx/dAdcigs*nangle*sizeof(float));
+    ntrace = (nx - 1) / dAdcigs + 1;
+    temp = (float*)malloc(nz*ntrace*nangle*sizeof(float));
 
     for (ix=0; ix<nx; ix++)  {
         for (ia=0; ia<nangle; ia++)  {
@@ -1552,7 +1554,7 @@ void RTM(char FNvelocity[],
 
     /* output smiled adcigs */
     adcigs_smiled(nx,nz,nangle,dAdcigs,Atemp);
-    fwrite(Atemp,sizeof(float),nz*nx/dAdcigs*nangle,fpIntervalAdcigs);
+    fwrite(Atemp,sizeof(float),nz*((nx-1)/dAdcigs+1)*nangle,fpIntervalAdcigs);
 
 
     /* file close */
